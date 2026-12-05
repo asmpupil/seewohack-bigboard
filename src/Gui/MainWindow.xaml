@@ -1,0 +1,284 @@
+<Window x:Class="SeewoHack.Gui.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="希沃白板 · 超大组件启动器"
+        WindowStartupLocation="CenterScreen"
+        Background="#F5F6F8"
+        FontFamily="Microsoft YaHei UI"
+        FontSize="13"
+        UseLayoutRounding="True"
+        SnapsToDevicePixels="True">
+
+    <Window.Resources>
+        <Style TargetType="GroupBox">
+            <Setter Property="Margin" Value="0,0,0,12"/>
+            <Setter Property="Padding" Value="14,10,14,12"/>
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="BorderBrush" Value="#E3E6EA"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+        </Style>
+        <Style TargetType="CheckBox">
+            <Setter Property="Margin" Value="0,3"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+        </Style>
+        <Style TargetType="TextBlock">
+            <Setter Property="VerticalAlignment" Value="Center"/>
+        </Style>
+        <Style x:Key="Hint" TargetType="TextBlock">
+            <Setter Property="Foreground" Value="#8A9199"/>
+            <Setter Property="FontSize" Value="11.5"/>
+            <Setter Property="Margin" Value="0,2,0,6"/>
+            <Setter Property="TextWrapping" Value="Wrap"/>
+        </Style>
+        <Style TargetType="Slider">
+            <Setter Property="VerticalAlignment" Value="Center"/>
+        </Style>
+        <Style x:Key="Primary" TargetType="Button">
+            <Setter Property="Background" Value="#0B6BCB"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="FontSize" Value="15"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Height" Value="40"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="BorderThickness" Value="0"/>
+        </Style>
+        <Style x:Key="Ghost" TargetType="Button">
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="BorderBrush" Value="#D6DBE0"/>
+            <Setter Property="Height" Value="34"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Margin" Value="0,0,8,0"/>
+        </Style>
+    </Window.Resources>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- 顶部标题 -->
+        <Border Background="#111820" Padding="22,16">
+            <StackPanel>
+                <TextBlock Text="希沃白板 · 超大组件启动器" Foreground="White" FontSize="19" FontWeight="Bold"/>
+                <TextBlock Text="勾选需要的效果 → 点击启动。运行时注入，不修改希沃任何文件。"
+                           Foreground="#8FA3B8" FontSize="12" Margin="0,4,0,0"/>
+            </StackPanel>
+        </Border>
+
+        <!-- 主体 -->
+        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" Padding="18,14,18,0">
+            <StackPanel>
+
+                <!-- 预设 -->
+                <GroupBox Header="快捷预设">
+                    <WrapPanel>
+                        <Button x:Name="BtnPresetAll" Style="{StaticResource Ghost}" Content="全套最大" Padding="14,0" Click="PresetAll_Click"/>
+                        <Button x:Name="BtnPresetPen" Style="{StaticResource Ghost}" Content="只笔+橡皮" Padding="14,0" Click="PresetPen_Click"/>
+                        <Button x:Name="BtnPresetShape" Style="{StaticResource Ghost}" Content="只图形" Padding="14,0" Click="PresetShape_Click"/>
+                        <Button x:Name="BtnPresetRuler" Style="{StaticResource Ghost}" Content="只尺规" Padding="14,0" Click="PresetRuler_Click"/>
+                        <Button x:Name="BtnPresetGrid" Style="{StaticResource Ghost}" Content="只田字格" Padding="14,0" Click="PresetGrid_Click"/>
+                        <Button x:Name="BtnPresetOff" Style="{StaticResource Ghost}" Content="全部关闭" Padding="14,0" Click="PresetOff_Click"/>
+                    </WrapPanel>
+                </GroupBox>
+
+                <!-- 笔 + 橡皮 -->
+                <GroupBox Header="✏️ 笔 与 橡皮">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="24"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+
+                        <StackPanel Grid.Column="0">
+                            <CheckBox x:Name="ChkPen" Content="超粗笔" FontWeight="SemiBold"/>
+                            <TextBlock Style="{StaticResource Hint}" Text="数值越大越粗。400 日常，800~1600 一画铺满。"/>
+                            <DockPanel>
+                                <TextBlock x:Name="TxtPen" DockPanel.Dock="Right" Width="76" TextAlignment="Right" FontWeight="SemiBold" Foreground="#0B6BCB"/>
+                                <Slider x:Name="SlPen" Minimum="0" Maximum="2000" TickFrequency="50" IsSnapToTickEnabled="True" ValueChanged="SlPen_Changed"/>
+                            </DockPanel>
+                        </StackPanel>
+
+                        <StackPanel Grid.Column="2">
+                            <CheckBox x:Name="ChkEraser" Content="超大橡皮" FontWeight="SemiBold"/>
+                            <TextBlock Style="{StaticResource Hint}" Text="固定尺寸，不随触摸面积变化。"/>
+                            <DockPanel>
+                                <TextBlock x:Name="TxtEraser" DockPanel.Dock="Right" Width="86" TextAlignment="Right" FontWeight="SemiBold" Foreground="#0B6BCB"/>
+                                <Slider x:Name="SlEraser" Minimum="0" Maximum="2400" TickFrequency="50" IsSnapToTickEnabled="True" ValueChanged="SlEraser_Changed"/>
+                            </DockPanel>
+                            <CheckBox x:Name="ChkEraserFull" Content="直接铺满整屏" Margin="0,6,0,0"/>
+                        </StackPanel>
+                    </Grid>
+                </GroupBox>
+
+                <!-- 二维图形 + 立体图形 -->
+                <GroupBox Header="🔷 二维图形 与 立体图形">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="24"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+
+                        <StackPanel Grid.Column="0">
+                            <CheckBox x:Name="ChkShapeSolid" Content="二维图形实心" FontWeight="SemiBold"/>
+                            <TextBlock Style="{StaticResource Hint}" Text="空心图形自动填充为实心（可用描边色）。"/>
+                            <CheckBox x:Name="ChkShapeScale" Content="铺满板面" FontWeight="SemiBold" Margin="0,8,0,0"/>
+                            <DockPanel Margin="0,2,0,0">
+                                <TextBlock x:Name="TxtShape" DockPanel.Dock="Right" Width="60" TextAlignment="Right" FontWeight="SemiBold" Foreground="#0B6BCB"/>
+                                <Slider x:Name="SlShape" Minimum="10" Maximum="100" TickFrequency="5" IsSnapToTickEnabled="True" ValueChanged="SlShape_Changed"/>
+                            </DockPanel>
+                        </StackPanel>
+
+                        <StackPanel Grid.Column="2">
+                            <CheckBox x:Name="Chk3D" Content="立体图形放大" FontWeight="SemiBold"/>
+                            <TextBlock Style="{StaticResource Hint}" Text="拉伸三维尺寸并铺满板面。"/>
+                            <DockPanel>
+                                <TextBlock x:Name="Txt3D" DockPanel.Dock="Right" Width="86" TextAlignment="Right" FontWeight="SemiBold" Foreground="#0B6BCB"/>
+                                <Slider x:Name="Sl3D" Minimum="2" Maximum="30" TickFrequency="1" IsSnapToTickEnabled="True" ValueChanged="Sl3D_Changed"/>
+                            </DockPanel>
+                            <CheckBox x:Name="Chk3DSolid" Content="立体图形实心（自动填充、无阴影）" Margin="0,6,0,0"/>
+                        </StackPanel>
+                    </Grid>
+                </GroupBox>
+
+                <!-- 尺规 -->
+                <GroupBox Header="📐 尺规工具">
+                    <StackPanel>
+                        <CheckBox x:Name="ChkRuler" Content="启用尺规放大" FontWeight="SemiBold"/>
+                        <TextBlock Style="{StaticResource Hint}" Text="统一倍率作用于所有尺规；下面可以单独覆盖。放大后仍可拖动调整大小。"/>
+                        <DockPanel>
+                            <TextBlock x:Name="TxtRuler" DockPanel.Dock="Right" Width="76" TextAlignment="Right" FontWeight="SemiBold" Foreground="#0B6BCB"/>
+                            <Slider x:Name="SlRuler" Minimum="1" Maximum="10" TickFrequency="0.5" IsSnapToTickEnabled="True" ValueChanged="SlRuler_Changed"/>
+                        </DockPanel>
+
+                        <Border Background="#FAFBFC" BorderBrush="#EDEFF2" BorderThickness="1" Padding="12,8" Margin="0,10,0,0">
+                            <StackPanel>
+                                <TextBlock Text="单个工具倍率（勾选后单独设置）" FontWeight="SemiBold" Margin="0,0,0,6"/>
+                                <UniformGrid Columns="5">
+                                    <StackPanel Margin="0,0,8,0">
+                                        <CheckBox x:Name="ChkRStraight" Content="直尺"/>
+                                        <Slider x:Name="SlRStraight" Minimum="1" Maximum="10" TickFrequency="0.5" IsSnapToTickEnabled="True" ValueChanged="SlRStraight_Changed"/>
+                                        <TextBlock x:Name="TxtRStraight" Style="{StaticResource Hint}" Margin="0" Text="—"/>
+                                    </StackPanel>
+                                    <StackPanel Margin="0,0,8,0">
+                                        <CheckBox x:Name="ChkRTri30" Content="三角尺30°"/>
+                                        <Slider x:Name="SlRTri30" Minimum="1" Maximum="10" TickFrequency="0.5" IsSnapToTickEnabled="True" ValueChanged="SlRTri30_Changed"/>
+                                        <TextBlock x:Name="TxtRTri30" Style="{StaticResource Hint}" Margin="0" Text="—"/>
+                                    </StackPanel>
+                                    <StackPanel Margin="0,0,8,0">
+                                        <CheckBox x:Name="ChkRTri45" Content="三角尺45°"/>
+                                        <Slider x:Name="SlRTri45" Minimum="1" Maximum="10" TickFrequency="0.5" IsSnapToTickEnabled="True" ValueChanged="SlRTri45_Changed"/>
+                                        <TextBlock x:Name="TxtRTri45" Style="{StaticResource Hint}" Margin="0" Text="—"/>
+                                    </StackPanel>
+                                    <StackPanel Margin="0,0,8,0">
+                                        <CheckBox x:Name="ChkRProtractor" Content="量角器"/>
+                                        <Slider x:Name="SlRProtractor" Minimum="1" Maximum="10" TickFrequency="0.5" IsSnapToTickEnabled="True" ValueChanged="SlRProtractor_Changed"/>
+                                        <TextBlock x:Name="TxtRProtractor" Style="{StaticResource Hint}" Margin="0" Text="—"/>
+                                    </StackPanel>
+                                    <StackPanel>
+                                        <CheckBox x:Name="ChkRCompass" Content="圆规"/>
+                                        <Slider x:Name="SlRCompass" Minimum="1" Maximum="10" TickFrequency="0.5" IsSnapToTickEnabled="True" ValueChanged="SlRCompass_Changed"/>
+                                        <TextBlock x:Name="TxtRCompass" Style="{StaticResource Hint}" Margin="0" Text="—"/>
+                                    </StackPanel>
+                                </UniformGrid>
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+                </GroupBox>
+
+                <!-- 田字格 + 杂项 -->
+                <GroupBox Header="🀄 田字格 · 拼音 · 四线三格">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="20"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+
+                        <StackPanel Grid.Column="0">
+                            <CheckBox x:Name="ChkGrid" Content="汉字格 / 田字格" FontWeight="SemiBold"/>
+                            <TextBlock Style="{StaticResource Hint}" Text="插入汉字卡片、书法格时自动放大。"/>
+                            <DockPanel>
+                                <TextBlock x:Name="TxtGrid" DockPanel.Dock="Right" Width="56" TextAlignment="Right" FontWeight="SemiBold" Foreground="#0B6BCB"/>
+                                <Slider x:Name="SlGrid" Minimum="10" Maximum="100" TickFrequency="5" IsSnapToTickEnabled="True" ValueChanged="SlGrid_Changed"/>
+                            </DockPanel>
+
+                            <CheckBox x:Name="ChkRuled" Content="四线三格（拼音本 / 英语本）" FontWeight="SemiBold" Margin="0,10,0,0"/>
+                            <TextBlock Style="{StaticResource Hint}" Text="插入四线三格时自动放大。"/>
+                            <DockPanel>
+                                <TextBlock x:Name="TxtRuled" DockPanel.Dock="Right" Width="56" TextAlignment="Right" FontWeight="SemiBold" Foreground="#0B6BCB"/>
+                                <Slider x:Name="SlRuled" Minimum="10" Maximum="100" TickFrequency="5" IsSnapToTickEnabled="True" ValueChanged="SlRuled_Changed"/>
+                            </DockPanel>
+                        </StackPanel>
+
+                        <StackPanel Grid.Column="2">
+                            <CheckBox x:Name="ChkPinyin" Content="拼音卡片" FontWeight="SemiBold"/>
+                            <TextBlock Style="{StaticResource Hint}" Text="插入拼音卡时自动放大。"/>
+                            <DockPanel>
+                                <TextBlock x:Name="TxtPinyin" DockPanel.Dock="Right" Width="56" TextAlignment="Right" FontWeight="SemiBold" Foreground="#0B6BCB"/>
+                                <Slider x:Name="SlPinyin" Minimum="10" Maximum="100" TickFrequency="5" IsSnapToTickEnabled="True" ValueChanged="SlPinyin_Changed"/>
+                            </DockPanel>
+                        </StackPanel>
+                    </Grid>
+                </GroupBox>
+
+                <!-- 启动行为 -->
+                <GroupBox Header="🚀 启动行为">
+                    <StackPanel>
+                        <CheckBox x:Name="ChkForceIwb" FontWeight="SemiBold"
+                                  Content="直接进入黑板（强制识别为希沃一体机，跳过登录页）"
+                                  Checked="ChkForceIwb_Toggled" Unchecked="ChkForceIwb_Toggled"/>
+                        <TextBlock Style="{StaticResource Hint}"
+                                   Text="希沃原本会判断本机是否一体机：是则直接进黑板，否则弹登录。勾选后不再判断，一律直接进黑板。"/>
+
+                        <CheckBox x:Name="ChkBigSplash" FontWeight="SemiBold" Margin="0,10,0,0"
+                                  Content="启用新版 BIG 白板启动动画"
+                                  Checked="ChkBigSplash_Toggled" Unchecked="ChkBigSplash_Toggled"/>
+                        <TextBlock Style="{StaticResource Hint}"
+                                   Text="勾选 = 使用新版 BIG 启动图；不勾选 = 使用希沃原生启动图。切换立即生效，不改希沃安装文件。"/>
+
+
+                    </StackPanel>
+                </GroupBox>
+
+                <!-- 日志 -->
+                <GroupBox Header="运行日志">
+                    <StackPanel>
+                        <WrapPanel Margin="0,0,0,8">
+                            <Button x:Name="BtnRefreshLog" Style="{StaticResource Ghost}" Content="刷新" Padding="14,0" Click="RefreshLog_Click"/>
+                            <Button x:Name="BtnClearLog" Style="{StaticResource Ghost}" Content="清空" Padding="14,0" Click="ClearLog_Click"/>
+                            <Button x:Name="BtnOpenDir" Style="{StaticResource Ghost}" Content="打开安装目录" Padding="14,0" Click="OpenDir_Click"/>
+                        </WrapPanel>
+                        <TextBox x:Name="TxtLog" Height="150" IsReadOnly="True" VerticalScrollBarVisibility="Auto"
+                                 FontFamily="Consolas" FontSize="11.5" Background="#1B2229" Foreground="#C9D6E2"
+                                 BorderThickness="0" Padding="8" TextWrapping="NoWrap"/>
+                    </StackPanel>
+                </GroupBox>
+
+            </StackPanel>
+        </ScrollViewer>
+
+        <!-- 底部操作栏 -->
+        <Border Grid.Row="2" Background="White" BorderBrush="#E3E6EA" BorderThickness="0,1,0,0" Padding="14,8">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <StackPanel Grid.Column="0" VerticalAlignment="Center">
+                    <CheckBox x:Name="ChkKill" Content="启动前结束已在运行的希沃白板" IsChecked="True"/>
+                    <TextBlock x:Name="TxtStatus" Style="{StaticResource Hint}" Margin="0,6,0,0" Text="就绪"/>
+                </StackPanel>
+
+                <Button Grid.Column="1" x:Name="BtnSave" Style="{StaticResource Ghost}" Content="只保存配置" Height="40" Padding="16,0" Margin="0,0,10,0" Click="Save_Click"/>
+
+                <Button Grid.Column="2" x:Name="BtnLaunch" Style="{StaticResource Primary}" Content="🚀  启动 Big 希沃白板" Width="220" Click="Launch_Click"/>
+            </Grid>
+        </Border>
+    </Grid>
+</Window>
